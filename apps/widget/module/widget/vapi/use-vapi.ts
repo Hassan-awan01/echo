@@ -15,7 +15,7 @@ export const useVapi = () => {
   const [messages, setMessages] = useState<TranscriptMessage[]>([]);
 
   useEffect(() => {
-    const vapiInstance = new Vapi("a54cfb30-1a14-4e95-82c1-d14704f69b71");
+    const vapiInstance = new Vapi("");
     setVapi(vapiInstance);
     vapiInstance.on("call-start", () => {
       setIsConnected(true);
@@ -56,7 +56,7 @@ export const useVapi = () => {
 
   const startCall = () => {
     setIsConnecting(true);
-    if (vapi) vapi.start("c5a5256c-eaf4-48cc-9552-ae78725de246");
+    if (vapi) vapi.start("");
   };
 
   const endCall = () => {
