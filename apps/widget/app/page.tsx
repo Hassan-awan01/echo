@@ -1,18 +1,24 @@
 "use client";
 import { Button } from "@workspace/ui/components/button";
-import { useMutation, useQuery } from "convex/react";
-import { api } from "@workspace/backend/_generated/api";
-import { User } from "lucide-react";
+
+import { useVapi } from "@/module/widget/vapi/use-vapi";
 export default function Page() {
-  const users = useQuery(api.user.getMany);
-  const addUser = useMutation(api.user.add);
+  const {
+    isConnected,
+    isConnecting,
+    isSpeechActive,
+    messages,
+    startCall,
+    endCall,
+  } = useVapi();
   return (
-    <div className="flex items-center justify-center min-h-svh">
-      <div className="flex flex-col items-center justify-center gap-4">
-        <h1 className="text-2xl font-bold">Hello World</h1>
-        <Button onClick={() => addUser()}>add user</Button>
-        <div>{JSON.stringify(users, null, 2)}</div>
-      </div>
+    <div className="flex items-center justify-center min-h-svh  mx-auto w-full max-w-md flex-col">
+      <Button onClick={() => startCall()}>Start Call</Button>
+      <Button onClick={() => endCall()}>End Call</Button>
+      <p>isConnected: {`${isConnected}`}</p>
+      <p>isConnecting: {`${isConnecting}`}</p>
+      <p>isSpeaking: {`${isSpeechActive}`}</p>
+      <p>messages: {`${JSON.stringify(messages)}`}</p>
     </div>
   );
 }
